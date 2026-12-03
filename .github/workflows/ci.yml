@@ -8,7 +8,7 @@ jobs:
   run_tests:
     runs-on: ubuntu-latest
     strategy:
-    fail-fast: false
+      fail-fast: false
       matrix:
         service: [tasks-api, title-normalizer]
     steps:
