@@ -36,8 +36,26 @@ jobs:
         with:
           name: ${{matrix.service}}-${{matrix.python-version}}-bandit-report
           path: ${{matrix.service}}-${{matrix.python-version}}-bandit-report.html
+
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pdoc
+        working-directory: services/tasks-api
+      - run: python -m pdoc app -o docs-html
+        working-directory: services/tasks-api
+      - uses: actions/upload-artifact@v7
+        with:
+          name: api-docs
+          path: services/tasks-api/docs-html
+
   deploy:
-    needs: run_tests
+    needs: [run_tests, docs]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -55,11 +73,16 @@ jobs:
         with:
           name: title-normalizer-3.12-bandit-report
           path: _site
+      - uses: actions/download-artifact@v8
+        with:
+          name: api-docs
+          path: _site/api-docs
       - run: |
           cat > _site/index.html <<'EOF'
           <h1>Bandit reports, Oleksandra</h1>
           <p><a href="tasks-api-3.12-bandit-report.html">tasks-api</a></p>
           <p><a href="title-normalizer-3.12-bandit-report.html">title-normalizer</a></p>
+          <p><a href="api-docs/index.html">API docs</a></p>
           EOF
       - uses: actions/upload-pages-artifact@v5
         with:
