@@ -54,6 +54,15 @@ jobs:
           name: api-docs
           path: services/tasks-api/docs-html
 
+  build_images:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [tasks-api, title-normalizer] # ${{matrix.service}}
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t ${{matrix.service}} services/${{matrix.service}}
+
   deploy:
     needs: [run_tests, docs]
     if: github.ref == 'refs/heads/main'
