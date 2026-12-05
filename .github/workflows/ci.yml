@@ -63,6 +63,25 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker build -t ${{matrix.service}} services/${{matrix.service}}
 
+  smoke_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up -d --build
+      - run: |
+          for i in $(seq 1 30); do
+            curl -fs localhost:5000/health && break
+            sleep 2
+          done
+      - run: |
+          RESPONSE=$(curl -fs -X POST localhost:5000/tasks \
+            -H 'Content-Type: application/json' \
+            -d '{"title": "  buy   MILK "}')
+          echo "$RESPONSE"
+          echo "$RESPONSE" | python3 -c "import sys, json; sys.exit(0 if json.load(sys.stdin)['normalized'] is True else 1)"
+      - if: always()
+        run: docker compose down
+
   publish_images:
     needs: build_images
     if: github.event_name == 'push'
