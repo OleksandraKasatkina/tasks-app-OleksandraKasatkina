@@ -1,0 +1,1 @@
+Test file for CODEOWNERS (workshop 7 bonus task 1)
