@@ -83,6 +83,16 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
 
+  checks_passed:
+    needs: [run_tests, build_images, scan_images]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless all three jobs succeeded
+        if: ${{ needs.run_tests.result != 'success' || needs.build_images.result != 'success' || needs.scan_images.result != 'success' }}
+        run: exit 1
+      - run: echo "All checks passed"
+
   smoke_test:
     runs-on: ubuntu-latest
     steps:
