@@ -92,3 +92,28 @@ Tasks:
 - Quality and security: image scanning, Dependabot, lint gates. Docs: [Securing your software supply chain](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain).
 - Infrastructure as code with Terraform and the Docker provider (no cloud account). Docs: [kreuzwerker/docker provider](https://registry.terraform.io/providers/kreuzwerker/docker/latest/docs).
 - Monitoring: metrics from the app, Prometheus, Grafana. Docs: [Prometheus overview](https://prometheus.io/docs/introduction/overview/).
+
+
+
+
+
+### Workshop 10 Bonus Tasks notes
+
+### Task 1: the colleague's changes
+`terraform plan` named two things:
+
+- `docker_container.normalizer["dev"]`: `~` (update in-place)
+- `docker_container.api["staging"]`: `+` (create)
+
+`curl` to dev (port 8100):
+
+- before `terraform apply`: `{"id":1,"normalized":false,"title":"  buy   MILK "}`
+- after `terraform apply`: `{"id":2,"normalized":true,"title":"Buy MILK"}`
+
+### Task 2: which edit replaces
+
+| Edit | My guess | What the plan showed |
+|---|---|---|
+| (a) `restart = "unless-stopped"` | change in place | `~` on `api["dev"]` and `api["staging"]`, no `forces replacement`. `Plan: 0 to add, 2 to change, 0 to destroy.` |
+| (b) second `env` entry (`LOG_LEVEL=debug`) | forces replacement | `-/+` on `api["dev"]` and `api["staging"]`, `forces replacement` on `env`. `Plan: 2 to add, 0 to change, 2 to destroy.` |
+| (c) host port 8100 -> 8101 | forces replacement | `-/+` on `api["dev"]` only, `forces replacement` on `ports.external`. `Plan: 1 to add, 0 to change, 1 to destroy.` Output `dev_url` also changed. |
