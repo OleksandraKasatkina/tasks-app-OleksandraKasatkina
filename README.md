@@ -97,7 +97,7 @@ Tasks:
 
 
 
-### Workshop 10 Bonus Tasks notes
+## Workshop 10 Bonus Tasks notes
 
 ### Task 1: the colleague's changes
 `terraform plan` named two things:
@@ -136,4 +136,21 @@ Fixed by restoring the tag tasks-api:local and applying again; the Pod is Runnin
 
 `kubectl get pod tasks-api -o yaml` prints 134 lines; my file `kubernetes/tasks-api-pod.yaml` has 10.
 
-I wrote only `apiVersion`, `kind`, `metadata.name`, the container name, `image` and `containerPort` (as in Step 1). The cluster added the rest of the lines (for example `annotations`, `creationTimestamp`, `generation`, `namespace`, `resourceVersion`, `uid`, `imagePullPolicy: IfNotPresent`, `restartPolicy`, `nodeName`, the whole `status` block with the live state of the Pod etc.).
+I wrote only `apiVersion`, `kind`, `metadata.name`, the container name, `image` and `containerPort` (as in Step 1). The cluster added the rest of the lines (for example `annotations`, `creationTimestamp`, `generation`, `namespace`, `resourceVersion`, `uid`, `imagePullPolicy: IfNotPresent`, `restartPolicy`, `nodeName`, the whole `status` block with the live state of the Pod etc.)
+
+
+
+
+
+## Workshop 12 Bonus Tasks notes
+
+### Task 1 (selector no Pod has)
+
+`kubectl port-forward` failed with `error: timed out waiting for the condition`
+
+### Task 2 (what the Deployments created):
+
+| Deployment | ReplicaSets | Pods | Labels |
+|---|---|---|---|
+| `tasks-api` | 2 (old one has 0 Pods) | 3 | `app=tasks-api`, `pod-template-hash` |
+| `title-normalizer` | 1 | 3 | `app=title-normalizer`, `pod-template-hash` |
