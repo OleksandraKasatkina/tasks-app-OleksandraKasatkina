@@ -117,3 +117,23 @@ Tasks:
 | (a) `restart = "unless-stopped"` | change in place | `~` on `api["dev"]` and `api["staging"]`, no `forces replacement`. `Plan: 0 to add, 2 to change, 0 to destroy.` |
 | (b) second `env` entry (`LOG_LEVEL=debug`) | forces replacement | `-/+` on `api["dev"]` and `api["staging"]`, `forces replacement` on `env`. `Plan: 2 to add, 0 to change, 2 to destroy.` |
 | (c) host port 8100 -> 8101 | forces replacement | `-/+` on `api["dev"]` only, `forces replacement` on `ports.external`. `Plan: 1 to add, 0 to change, 1 to destroy.` Output `dev_url` also changed. |
+
+
+
+## Workshop 11 Bonus Tasks notes
+
+### Task 1: a tag that does not exist
+
+Events line that names the problem:
+
+```
+Warning  Failed  34s (x3 over 74s)  kubelet  spec.containers{api}: Failed to pull image "tasks-api:does-not-exist": failed to pull and unpack image "docker.io/library/tasks-api:does-not-exist": failed to resolve reference "docker.io/library/tasks-api:does-not-exist": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+```
+
+Fixed by restoring the tag tasks-api:local and applying again; the Pod is Running.
+
+### Task 2: what the cluster added
+
+`kubectl get pod tasks-api -o yaml` prints 134 lines; my file `kubernetes/tasks-api-pod.yaml` has 10.
+
+I wrote only `apiVersion`, `kind`, `metadata.name`, the container name, `image` and `containerPort` (as in Step 1). The cluster added the rest of the lines (for example `annotations`, `creationTimestamp`, `generation`, `namespace`, `resourceVersion`, `uid`, `imagePullPolicy: IfNotPresent`, `restartPolicy`, `nodeName`, the whole `status` block with the live state of the Pod etc.).
