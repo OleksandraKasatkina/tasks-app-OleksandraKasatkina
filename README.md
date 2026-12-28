@@ -154,3 +154,11 @@ I wrote only `apiVersion`, `kind`, `metadata.name`, the container name, `image` 
 |---|---|---|---|
 | `tasks-api` | 2 (old one has 0 Pods) | 3 | `app=tasks-api`, `pod-template-hash` |
 | `title-normalizer` | 1 | 3 | `app=title-normalizer`, `pod-template-hash` |
+
+## Workshop 13 Bonus Tasks notes
+
+### Task 1 (a path the app lacks)
+Results: new Pod Running 0/1, probe fails with 404, old Pods keep serving
+
+### Task 2 (a missing Secret)
+Results: new Pod CreateContainerConfigError, secret not found, old Pods keep serving
