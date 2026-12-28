@@ -140,8 +140,6 @@ I wrote only `apiVersion`, `kind`, `metadata.name`, the container name, `image` 
 
 
 
-
-
 ## Workshop 12 Bonus Tasks notes
 
 ### Task 1 (selector no Pod has)
@@ -155,6 +153,8 @@ I wrote only `apiVersion`, `kind`, `metadata.name`, the container name, `image` 
 | `tasks-api` | 2 (old one has 0 Pods) | 3 | `app=tasks-api`, `pod-template-hash` |
 | `title-normalizer` | 1 | 3 | `app=title-normalizer`, `pod-template-hash` |
 
+
+
 ## Workshop 13 Bonus Tasks notes
 
 ### Task 1 (a path the app lacks)
@@ -162,3 +162,15 @@ Results: new Pod Running 0/1, probe fails with 404, old Pods keep serving
 
 ### Task 2 (a missing Secret)
 Results: new Pod CreateContainerConfigError, secret not found, old Pods keep serving
+
+
+
+## Workshop 14 Bonus Tasks notes
+
+### Tasks (A request that fits nowhere, six replicas)
+
+Results: 
+- CPU request and limit 10: 
+` Warning  FailedScheduling  88s   default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.`
+
+- title-normalizer with 6 replicas: 3 Pods on each worker
