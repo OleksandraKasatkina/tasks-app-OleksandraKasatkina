@@ -1,0 +1,18 @@
+tasksApi:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 25m
+      memory: 48Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+normalizer:
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: 15m
+      memory: 24Mi
+    limits:
+      cpu: 80m
+      memory: 96Mi

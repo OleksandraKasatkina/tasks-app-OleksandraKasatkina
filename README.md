@@ -174,3 +174,11 @@ Results:
 ` Warning  FailedScheduling  88s   default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.`
 
 - title-normalizer with 6 replicas: 3 Pods on each worker
+
+
+
+## Workshop 15 Bonus Tasks notes
+
+- values-small.yaml was created. After upgrade with -f (revision 6) each service has 2 Pods with smaller resources
+
+- helm template | kubectl diff -f -: default values would change replicas 2 -> 3 and raise CPU/memory on both Deployments
